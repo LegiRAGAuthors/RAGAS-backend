@@ -1,0 +1,4 @@
+input,output,references,contexts
+"What is the largest country?","Russia.","['Russia is the largest country in the world by land area.']","['Russia', 'Land area']"
+"Capital of Japan?","Tokyo.","['Tokyo is the capital of Japan.']","['Tokyo', 'Japan', 'Capital city']"
+"Who painted Mona Lisa?","Leonardo da Vinci.","['Leonardo da Vinci painted the Mona Lisa.']","['Leonardo da Vinci', 'Mona Lisa', 'Painter']"

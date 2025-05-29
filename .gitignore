@@ -1,0 +1,5 @@
+*.pyc
+__pycache__/
+project.log
+**/__pycache__/
+venv/

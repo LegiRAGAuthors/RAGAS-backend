@@ -1,0 +1,4 @@
+input,output,retrieved_contexts
+"What is the largest country?","Russia.","['Russia', 'Land area']"
+"Capital of Japan?","Tokyo.","['Tokyo', 'Japan', 'Capital city']"
+"Who painted Mona Lisa?","Leonardo da Vinci.","['Leonardo da Vinci', 'Mona Lisa', 'Painter']"

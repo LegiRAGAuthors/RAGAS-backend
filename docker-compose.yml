@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: testdb
+      MYSQL_USER: testuser
+      MYSQL_PASSWORD: test123
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 20s
+      retries: 10
+      start_period: 30s
+      timeout: 10s
+    networks:
+      - testnet
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  backend:
+    image: ragas-backend-image
+    environment:
+      DB_HOST: db
+      DB_USER: testuser
+      DB_PASSWORD: test123
+      DB_NAME: testdb
+      SECRET_KEY: test
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8002 --reload --loop asyncio
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8002:8002"
+    networks:
+      - testnet
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8002/docs" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  dbdata:
+
+
+networks:
+  testnet:

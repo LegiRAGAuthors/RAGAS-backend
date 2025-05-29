@@ -1,0 +1,231 @@
+{
+	"info": {
+		"_postman_id": "5b31d457-ed5d-4539-89da-a727615d419a",
+		"name": "Ragas",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "36854994"
+	},
+	"item": [
+		{
+			"name": "register",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"testuser\",\r\n    \"password\": \"testpassword\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://127.0.0.1:8000/auth/register\n"
+			},
+			"response": []
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "username",
+							"value": "testuser1",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "testpassword1",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						}
+					]
+				},
+				"url": "http://127.0.0.1:8000/auth/token"
+			},
+			"response": []
+		},
+		{
+			"name": "创建新的评估任务",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlcjEiLCJleHAiOjE3NDQzNDE2MTV9.rEx1KpqF6OoMvXVzTB4cBmFwN_8NvdZdk7oiYxfC4T8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"taskname\": \"My Second Postman Task\",\r\n    \"datasetid\": 108,\r\n    \"metrics\": [\"faithfulness\",\"correctness\"],\r\n    \"description\": \"Testing task creation with Postman\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://127.0.0.1:8000/ragas/tasks"
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsImV4cCI6MTc0NDI2ODA1MX0.GflNENWlOEdYoEbbNa-o471-arXDp_tjWaaLodCHe10",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"datasetname\": \"your_dataset_name\",\r\n    \"description\": \"optional description\",\r\n    \"type\": 1  // 数据集类型，根据你的需求定义\r\n    // 注意：不需要提供 datasetid, datanums, createtime, tasknum, userid, path 这些字段\r\n    // datasetid 将由数据库自动生成\r\n    // datanums 和 tasknum 可能会在后续操作中更新\r\n    // createtime 将由数据库默认设置\r\n    // userid 将从认证信息中获取\r\n    // path 可能会在上传数据后确定\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://127.0.0.1:8000/datasets/"
+			},
+			"response": []
+		},
+		{
+			"name": "获取所有评估任务",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlcjEiLCJleHAiOjE3NDQzNDE2MTV9.rEx1KpqF6OoMvXVzTB4cBmFwN_8NvdZdk7oiYxfC4T8",
+						"type": "text"
+					}
+				],
+				"url": "http://127.0.0.1:8000/ragas/tasks"
+			},
+			"response": []
+		},
+		{
+			"name": "删除指定 ID 的评估任务",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlcjEiLCJleHAiOjE3NDQzNDE2MTV9.rEx1KpqF6OoMvXVzTB4cBmFwN_8NvdZdk7oiYxfC4T8",
+						"type": "text"
+					}
+				],
+				"url": "http://127.0.0.1:8000/ragas/tasks/1"
+			},
+			"response": []
+		},
+		{
+			"name": "获取指定 ID 的 Ragas 评估任务详细信息",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlcjEiLCJleHAiOjE3NDQzNDM0ODB9.3D0z3T5m8OMDnaWa1KgkcixMZdS2-KjjoeVxTOgAAdQ",
+						"type": "text"
+					}
+				],
+				"url": "http://127.0.0.1:8000/ragas/tasks/2"
+			},
+			"response": []
+		},
+		{
+			"name": "获取指定ID任务的所有详细信息(用于画图) 接口",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlcjEiLCJleHAiOjE3NDQzODIzMzJ9.4N2SQL9wLg9kg4yCRSHcazkmLYDH2EfK9GC1bKnkh04",
+						"type": "text"
+					}
+				],
+				"url": "http://127.0.0.1:8000/ragas/tasks/all/2"
+			},
+			"response": []
+		},
+		{
+			"name": "添加对指定ID任务的一轮评估",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlcjEiLCJleHAiOjE3NDQzODM1NTZ9.xLfuypceRCyj8lsq9-Jpajpw0k7A1lE17Q3NivcMej0",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"datasetid\": 107\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://127.0.0.1:8000/ragas/newepoch/2"
+			},
+			"response": []
+		},
+		{
+			"name": "获取每轮评估对应的数据集的评估结果",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlcjEiLCJleHAiOjE3NDQ1MTc1MTZ9.3ogBOJVTqWX4WMwOeZQS9M0dmQY2Kcligu7ocFHgD90",
+						"type": "text"
+					}
+				],
+				"url": "http://127.0.0.1:8000/ragas/tasks/2/epochs/2/details"
+			},
+			"response": []
+		}
+	]
+}
