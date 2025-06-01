@@ -228,7 +228,7 @@ async def evaluate_on_samples(metricid: int,task_type:int,dataset_type:int,data:
             filename = f"./results/ragas_result_id_{metricid}_{timestamp}.csv"
             df.to_csv(filename, index=False)
 
-            last_column = df.iloc[:, -1].astype(float).tolist()
+            last_column = df.iloc[:, -1].fillna(0.0).astype(float).tolist()
             return last_column
         
         
@@ -261,7 +261,7 @@ async def evaluate_on_samples(metricid: int,task_type:int,dataset_type:int,data:
             
             df = result.to_pandas()
             print(df)
-            last_column = df.iloc[:, -1].astype(float).tolist()
+            last_column = df.iloc[:, -1].fillna(0.0).astype(float).tolist()
             # 以 chat 分组扩展打分结果
             chat_ids = data['chat']
             unique_chat_order = []
@@ -323,12 +323,12 @@ async def evaluate_prompt_template_with_dataset(metricid: int, dataset_path: str
         
         for input_ in inputs:
             response = client.chat.completions.create(
-            model="glm-4-plus", 
+            model="glm-4-flash", 
             messages=[
                 {"role": "user", 
                  "content": input_,
                 }
-            ],)
+            ],temperature=0,)
             response = response.choices[0].message.content
             # print(response)
             outputs.append(response)
@@ -353,21 +353,21 @@ async def evaluate_prompt_template_auto_fill(metricid: int,original_prompt:str,n
         response_output=""
         for _ in range(num_auto_fill):
             response = client.chat.completions.create(
-            model="glm-4-plus", 
+            model="glm-4-flash", 
             messages=[
                 {"role": "user", 
                  "content": f"请你自己生成关键词,填充以下模板中用大括号括起来的地方并直接返回填充后的一个完整内容给我，内容要与{response_output}不一样，模板如下：{original_prompt}",
                 }
-            ],)
+            ],temperature=0,)
             input_ = response.choices[0].message.content
             inputs.append(input_)
             response_output = client.chat.completions.create(
-            model="glm-4-plus", 
+            model="glm-4-flash", 
             messages=[
                 {"role": "user", 
                  "content": input_,
                 }
-            ],)
+            ],temperature=0,)
             response_output = response_output.choices[0].message.content
             # print(response_output)
             outputs.append(response_output)

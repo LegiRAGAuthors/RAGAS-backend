@@ -116,8 +116,8 @@
 #         raise  # 重新抛出异常，让 FastAPI 处理
 
 # async def load_models(llm_config: Optional[Dict], embedding_config: Optional[Dict]):
-#     if llm_config and llm_config.get("model") == "GLM-4-Plus":
-#         llm = ChatZhipuAI(model="GLM-4-Plus", temperature=llm_config.get("temperature", 0.5))
+#     if llm_config and llm_config.get("model") == "glm-4-flash":
+#         llm = ChatZhipuAI(model="glm-4-flash", temperature=llm_config.get("temperature", 0.5))
 #         evaluator_llm = LangchainLLMWrapper(llm)
 #     else:
 #         raise ValueError("Unsupported LLM configuration")

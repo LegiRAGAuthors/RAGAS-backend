@@ -17,7 +17,7 @@ from app.metric import client
 #     #自动填充
 #     if filltype==1:
 #         response = client.chat.completions.create(
-#             model="glm-4-plus", 
+#             model="glm-4-flash", 
 #             messages=[
 #                 {"role": "user", "content": "请为一个提示模板生成1个填充版本,结果包含填充版本和填充的词和填充的变量的名称,分别占一行。"+
 #                  "如果填充的词有多个，用逗号分隔填充的词，用逗号分隔填充的变量"
@@ -33,7 +33,7 @@ from app.metric import client
         
 #         #给出填充后模板的回答
 #         response = client.chat.completions.create(
-#             model="glm-4-plus", 
+#             model="glm-4-flash", 
 #             messages=[
 #                 {"role": "user", "content": "请给出下面这个prompt的回答:"+filled_prompt},
 #             ],)
@@ -45,7 +45,7 @@ from app.metric import client
 
 #         #根据回答得到原来的prompt
 #         response = client.chat.completions.create(
-#             model="glm-4-plus", 
+#             model="glm-4-flash", 
 #             messages=[
 #                 {"role": "user", "content": "请根据回答,给出五个不同的原来的prompt,每个占一行,不需要带有序号多余信息,直接给出prompt的值即可，回答如下:"+response_text},
 #             ],)
@@ -59,7 +59,7 @@ from app.metric import client
 #         for i in range(5):
 #             #恢复成原来的模板
 #             response = client.chat.completions.create(
-#             model="glm-4-plus", 
+#             model="glm-4-flash", 
 #             messages=[
 #                 {"role": "user", 
 #                  "content": "把下面这个prompt恢复成原来的模板,只需要给出恢复后的模板，不需要给出回答，"+optimized_prompts[i]+"，"+fill_words+"是填充的词,"+vars_names+"是填充的变量名称"},
@@ -80,7 +80,7 @@ from app.metric import client
 
         # #优化的方面有哪些
         # response = client.chat.completions.create(
-        #     model="glm-4-plus", 
+        #     model="glm-4-flash", 
         #     messages=[
         #         {"role": "user", 
         #          "content": "请给出下面这个prompt"+optimized_prompt+"相较于原来的prompt"+original_prompt+"，优化的方面有哪些，请回答得简单一些"},
@@ -111,10 +111,10 @@ async def optimize_basic(metricid:int,original_prompt:str,filltype:int,fillnum:i
     #直接对模板进行优化
     for i in range(5):
         response = client.chat.completions.create(
-            model="glm-4-plus", 
+            model="glm-4-flash", 
             messages=[
                 {"role": "user", "content": "请通过给括号外的描述增加各种细致的说明或定语等方式给出下面的prompt模板的一个优化版本。一定不要修改大括号中的内容、不要新增新的大括号！直接给出优化后的prompt模板结果，不要额外的输出:"+original_prompt},
-            ],)
+            ],temperature=0,)
         optimized_prompts.append(response.choices[0].message.content)
 
     scores=[]
@@ -138,11 +138,11 @@ async def optimize_basic(metricid:int,original_prompt:str,filltype:int,fillnum:i
     #     score_final=score_before
     #优化的方面有哪些
     response = client.chat.completions.create(
-            model="glm-4-plus", 
+            model="glm-4-flash", 
             messages=[
                 {"role": "user", 
                  "content": "请给出下面这个prompt"+optimized_prompt+"相较于原来的prompt"+original_prompt_first+"，优化的方面有哪些，请回答得简单一些"},
-            ],)
+            ],temperature=0,)
     optimized_aspects = "优化前，在“填充该prompt模板得到的问题与llm做出的相应回答”上的评分为"+f"{score_before}\n"+"优化后，在“填充该prompt模板得到的问题与llm做出的相应回答”上的评分为"+f"{score_final}\n"+response.choices[0].message.content
     print("原来的prompt:", original_prompt)
     print("优化的方面:", optimized_aspects)
@@ -165,10 +165,10 @@ async def optimize_grade(metricid:int,original_prompt:str,filltype:int,fillnum:i
     score_original=score_before
     #直接对模板进行优化
     response = client.chat.completions.create(
-        model="glm-4-plus", 
+        model="glm-4-flash", 
         messages=[
             {"role": "user", "content": "一定不要修改大括号中的内容、不要新增新的大括号！如果模板中的定语或细致描述比较多就适当删除一些，否则就增加一些，请通过使用小括号在合适的地方加上诸如“细致”等有利于得到更好回答的词语，再结合你自己的思考，给出下面的prompt模板的一个优化版本，一定不要修改大括号中的内容、不要新增新的大括号！不要写额外的信息，直接给出优化的结果:"+original_prompt},
-        ],)
+        ],temperature=0,)
     optimized_prompt = response.choices[0].message.content
     print("原来的prompt:", original_prompt)
     print("生成的新的模板",optimized_prompt)
@@ -186,26 +186,26 @@ async def optimize_grade(metricid:int,original_prompt:str,filltype:int,fillnum:i
                 break
             if score>score_before:
                 response= client.chat.completions.create(
-                    model="glm-4-plus", 
+                    model="glm-4-flash", 
                     messages=[
                         {"role": "user", "content": "模板优化版本相较于之前的版本，分数上升了，之前的分数是:"
                         +str(score_before)+"之后的分数是"+str(score)+"优化前的版本是"
                         +original_prompt+"优化之后的版本是"+optimized_prompt+
                         "请基于两个模板的差别，比如细致程度，请给出能够提高分数的模板的优化版本。一定不要修改大括号中的内容、不要新增新的大括号！只需要给出新的优化版本，不要输出别的信息"+
                         optimized_prompt},
-                    ],)
+                    ],temperature=0,)
                 original_prompt=optimized_prompt
                 optimized_prompt = response.choices[0].message.content
             elif score<=score_before:
                     response= client.chat.completions.create(
-                        model="glm-4-plus", 
+                        model="glm-4-flash", 
                         messages=[
                             {"role": "user", "content": "模板优化版本相较于之前的版本，分数比之前下降了，之前的分数是:"
                              +str(score_before)+"之后的分数是"+str(score)+"优化前的版本是"
                              +original_prompt+"优化之后的版本是"+optimized_prompt+
                              "请基于两个模板的差别，比如细致程度，请给出能够提高分数的模板的优化版本。一定不要修改大括号中的内容、不要新增新的大括号！只需要给出新的优化版本，不要输出别的信息"+
                              optimized_prompt},
-                        ],)
+                        ],temperature=0,)
                     original_prompt=optimized_prompt
                     optimized_prompt = response.choices[0].message.content
 
@@ -220,11 +220,11 @@ async def optimize_grade(metricid:int,original_prompt:str,filltype:int,fillnum:i
                 score,_ =await evaluate_prompt_template_auto_fill(metricid,optimized_prompt)
     #优化的方面有哪些
     response = client.chat.completions.create(
-            model="glm-4-plus", 
+            model="glm-4-flash", 
             messages=[
                 {"role": "user", 
                  "content": "请给出下面这个prompt"+optimized_prompt+"相较于原来的prompt"+original_prompt_first+"，优化的方面有哪些，请回答得简单一些"},
-            ],)
+            ],temperature=0,)
     optimized_aspects = "优化后，在填充该prompt模板得到的问题与llm做出的相应回答上的平均评分为"+f"{score}\n\n"+response.choices[0].message.content
     print("原来的prompt:", original_prompt_first)
     print("优化的方面:", optimized_aspects)

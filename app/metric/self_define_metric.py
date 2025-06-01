@@ -68,7 +68,7 @@ class AspectMetricHandler(UserDefinedMetricHandler):
             filename = f"./results/ragas_result_id_{metric_obj.metricid}_{timestamp}.csv"
             df.to_csv(filename, index=False)
 
-            last_column = df.iloc[:, -1].astype(float).tolist()
+            last_column = df.iloc[:, -1].fillna(0.0).astype(float).tolist()
             return last_column
 
         except Exception as e:
@@ -119,7 +119,7 @@ class RubricMetricHandler(UserDefinedMetricHandler):
             filename = f"./results/ragas_result_id_{metric_obj.metricid}_{timestamp}.csv"
             df.to_csv(filename, index=False)
 
-            last_column = df.iloc[:, -1].astype(float).tolist()
+            last_column = df.iloc[:, -1].fillna(0.0).astype(float).tolist()
             return last_column
 
         except Exception as e:

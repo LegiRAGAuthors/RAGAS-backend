@@ -9,15 +9,15 @@ from ragas.metrics import *
 from zhipuai import ZhipuAI
 os.environ["PYARROW_IGNORE_TIMEZONE"] = "1"
 
-os.environ["ZHIPUAI_API_KEY"] = "3abafe76ad5848bb8f089e7618e9fa91.t3z2Av735ZGbwUzm"
+os.environ["ZHIPUAI_API_KEY"] = "6fa52f87aaf04789be8f7acedcc40a1a.jEvNMaKPXdw1XQhW"
 
-zhipu_chat = ChatZhipuAI(model='glm-4-plus')
+zhipu_chat = ChatZhipuAI(model='glm-4-flash')
 zhipu_embedding = ZhipuAIEmbeddings(model="embedding-3")
 
 zhipu_llm = LangchainLLMWrapper(zhipu_chat)
 zhipu_embeddings = LangchainEmbeddingsWrapper(zhipu_embedding)
 
-client = ZhipuAI(api_key="d5a1b22f8d1846a680c0eaad982904da.pH397fS3z5A1H1gO") 
+client = ZhipuAI(api_key="6fa52f87aaf04789be8f7acedcc40a1a.jEvNMaKPXdw1XQhW") 
 
 class LogicConsistency:
     name:"LogicConsistency"
