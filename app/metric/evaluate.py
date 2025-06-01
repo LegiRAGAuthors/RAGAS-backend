@@ -328,7 +328,13 @@ async def evaluate_prompt_template_with_dataset(metricid: int, dataset_path: str
                 {"role": "user", 
                  "content": input_,
                 }
+<<<<<<< HEAD
             ],temperature=0,)
+=======
+            ],
+            temperature=0
+            )
+>>>>>>> ca7f39706b30ea35166533c508f5288f4693ac6f
             response = response.choices[0].message.content
             # print(response)
             outputs.append(response)
@@ -358,7 +364,13 @@ async def evaluate_prompt_template_auto_fill(metricid: int,original_prompt:str,n
                 {"role": "user", 
                  "content": f"请你自己生成关键词,填充以下模板中用大括号括起来的地方并直接返回填充后的一个完整内容给我，内容要与{response_output}不一样，模板如下：{original_prompt}",
                 }
+<<<<<<< HEAD
             ],temperature=0,)
+=======
+            ],
+            temperature=0
+            )
+>>>>>>> ca7f39706b30ea35166533c508f5288f4693ac6f
             input_ = response.choices[0].message.content
             inputs.append(input_)
             response_output = client.chat.completions.create(
@@ -367,7 +379,13 @@ async def evaluate_prompt_template_auto_fill(metricid: int,original_prompt:str,n
                 {"role": "user", 
                  "content": input_,
                 }
+<<<<<<< HEAD
             ],temperature=0,)
+=======
+            ],
+            temperature=0
+            )
+>>>>>>> ca7f39706b30ea35166533c508f5288f4693ac6f
             response_output = response_output.choices[0].message.content
             # print(response_output)
             outputs.append(response_output)
