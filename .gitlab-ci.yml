@@ -1,0 +1,82 @@
+variables:
+  BACKEND_IMAGE_NAME: ragas-backend-image
+  BACKEND_CONTAINER_NAME: ragas-backend-api
+  PORT: 8002  # 统一改成 PORT 变量
+
+stages:
+  - build
+  - test
+  - deploy
+
+build:
+  stage: build
+  script:
+    - |
+      echo "清理现有容器、网络和卷"
+      docker-compose down -v --rmi all --remove-orphans || true
+
+      echo "构建后端镜像 $BACKEND_IMAGE_NAME"
+      docker build -t $BACKEND_IMAGE_NAME .
+
+test:
+  stage: test
+  script:
+    - |
+      set -e  # 一旦出错立刻退出，避免隐藏问题
+      echo "检查端口 $PORT 是否被占用..."
+      USED_CONTAINER=$(docker ps --filter "publish=$PORT" --format "{{.ID}}")
+      if [ -n "$USED_CONTAINER" ]; then
+        echo "检测到端口 $PORT 被占用: $USED_CONTAINER"
+        echo "停止并移除占用容器..."
+        docker stop $USED_CONTAINER && docker rm $USED_CONTAINER
+      else
+        echo "端口 $PORT 未被占用。"
+      fi
+
+      echo "使用 docker-compose 启动测试环境"
+      docker-compose up -d
+
+      echo "等待后端服务启动..."
+      sleep 30
+
+      echo "使用 curl 测试后端接口 /docs 是否可访问..."
+      docker exec $(docker-compose ps -q backend) sh -c "apt-get update && apt-get install -y curl && curl --fail http://localhost:$PORT/docs" \
+      || (echo '后端服务测试失败！' && docker-compose logs backend && exit 1)
+
+      echo "后端服务通过测试"
+      
+      echo "开始执行 pytest 测试脚本 tests/test_full_prompt_flow.py ..."
+      docker exec $(docker-compose ps -q backend) sh -c "pytest tests/test_full_prompt_flow.py -s" \
+      || (echo 'pytest 测试失败，打印日志：' && docker-compose logs backend && exit 1)
+
+      echo "开始执行 pytest 测试脚本 tests/test_full_prompt_flow.py ..."
+      docker exec $(docker-compose ps -q backend) sh -c "pytest tests/test_full_ragas_flow.py -s" \
+      || (echo 'pytest 测试失败，打印日志：' && docker-compose logs backend && exit 1)
+
+
+      echo "测试脚本执行通过！"
+
+
+      echo "清理测试环境容器"
+      docker-compose down || true
+
+deploy:
+  stage: deploy
+  script:
+    - |
+      echo "停止并删除旧容器（如果存在）"
+      docker stop $BACKEND_CONTAINER_NAME || true
+      docker rm $BACKEND_CONTAINER_NAME || true
+
+      echo "以新镜像启动后端容器"
+      docker run -d --name $BACKEND_CONTAINER_NAME \
+        -p $PORT:$PORT \
+        -e SECRET_KEY="$SECRET_KEY" \
+        -e DB_USER="$DB_USER" \
+        -e DB_PASSWORD="$DB_PASSWORD" \
+        -e DB_NAME="$DB_NAME" \
+        -e DB_PORT="$DB_PORT" \
+        --env-file .env \
+        $BACKEND_IMAGE_NAME
+
+      echo "新后端容器已部署并运行在端口 $PORT"
