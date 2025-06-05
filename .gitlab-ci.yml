@@ -56,7 +56,6 @@ test:
 
       echo "测试脚本执行通过！"
 
-
       echo "清理测试环境容器"
       docker-compose down || true
 

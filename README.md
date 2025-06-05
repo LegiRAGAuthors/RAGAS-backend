@@ -1,4 +1,4 @@
-# Iterate2_task2_backend——评估平台
+# Iterate3_task2_backend——评估平台
 
 前后端分离的评估系统，用于量化分析RAG应用和Prompt模板的表现
 
@@ -51,7 +51,7 @@
 Clone the repo
 
 ```sh
-http://172.29.4.49/2025seiii-102-IterateX/iterate2_task2_backend.git
+http://172.29.4.49/2025seiii-102-IterateX/iterate3_ragas_backend.git
 cd iterate2_task2_backend
 ```
 
