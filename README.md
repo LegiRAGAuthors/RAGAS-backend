@@ -1,6 +1,6 @@
 # Iterate3_task2_backend——评估平台
 
-前后端分离的评估系统，用于量化分析RAG应用和Prompt模板的表现
+一个前后端分离的评估系统，用于量化分析RAG应用和Prompt模板的表现
 
 
 
