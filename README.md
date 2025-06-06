@@ -52,7 +52,7 @@ Clone the repo
 
 ```sh
 http://172.29.4.49/2025seiii-102-IterateX/iterate3_ragas_backend.git
-cd iterate2_task2_backend
+cd iterate3_ragas_backend
 ```
 
 
